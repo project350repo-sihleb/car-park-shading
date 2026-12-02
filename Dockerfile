@@ -1,4 +1,4 @@
-FROM node:22.13.0-alpine AS build
+FROM node:22-alpine AS build
 
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -9,7 +9,7 @@ ARG NEXT_PUBLIC_SITE_URL
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 RUN npm run build
 
-FROM node:22.13.0-alpine AS runtime
+FROM node:22-alpine AS runtime
 
 ENV NODE_ENV=production
 ENV HOSTNAME=0.0.0.0
