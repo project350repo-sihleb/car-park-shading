@@ -15,7 +15,6 @@ import {
   Play,
   ShieldCheck,
   Truck,
-  Upload,
   X,
 } from "lucide-react";
 import { media } from "@/lib/media";
@@ -24,15 +23,15 @@ const whatsappUrl =
   "https://wa.me/27721040249?text=Hello%20Car%20Park%20Shading%2C%20I%20would%20like%20to%20enquire%20about%20your%20shade%20solutions%20and%20request%20a%20quotation.";
 
 const services = [
-  { title: "Carports", image: "/images/cps-project-46.jpg", description: "Steel-framed carports in shade net, IBR or polycarbonate to protect vehicles from sun and hail." },
-  { title: "Cantilever Carports", image: "/images/cps-project-37.jpg", description: "Post-free frontage with single-sided support — maximum space for parking and manoeuvring." },
-  { title: "Freestyle Membrane Structures", image: "/images/cps-project-49.jpg", description: "Striking tensile shade sails and membranes for patios, schools, courts and car parks." },
-  { title: "Blinds", image: "/images/cps-project-22.jpg", description: "PVC and canvas roll-up blinds that enclose lapas, patios and restaurants against wind and rain." },
-  { title: "Pool Covers", image: "/images/cps-project-32.jpg", description: "Durable safety and solar pool covers that keep water clean and children safe." },
-  { title: "Chicken Houses", image: "/images/cps-project-12.jpg", description: "Ventilated poultry housing with adjustable curtain blinds for healthy, productive flocks." },
-  { title: "Sheds", image: "/images/cps-project-11.jpg", description: "Storage sheds and workshops built to size for tools, equipment and stock." },
-  { title: "Tents & Enclosed Structures", image: "/images/cps-project-13.jpg", description: "Custom tents, marquees and fully enclosed PVC structures for events and business." },
-  { title: "Special Systems", image: "/images/cps-project-24.jpg", description: "Gates, slatted fencing, truck tarps and bespoke steel solutions designed for your site." },
+  { title: "Carports", image: "/images/cps-project-46.webp", description: "Steel-framed carports in shade net, IBR or polycarbonate to protect vehicles from sun and hail." },
+  { title: "Cantilever Carports", image: "/images/cps-project-37.webp", description: "Post-free frontage with single-sided support — maximum space for parking and manoeuvring." },
+  { title: "Freestyle Membrane Structures", image: "/images/cps-project-49.webp", description: "Striking tensile shade sails and membranes for patios, schools, courts and car parks." },
+  { title: "Blinds", image: "/images/cps-project-22.webp", description: "PVC and canvas roll-up blinds that enclose lapas, patios and restaurants against wind and rain." },
+  { title: "Pool Covers", image: "/images/cps-project-32.webp", description: "Durable safety and solar pool covers that keep water clean and children safe." },
+  { title: "Chicken Houses", image: "/images/cps-project-12.webp", description: "Ventilated poultry housing with adjustable curtain blinds for healthy, productive flocks." },
+  { title: "Sheds", image: "/images/cps-project-11.webp", description: "Storage sheds and workshops built to size for tools, equipment and stock." },
+  { title: "Tents & Enclosed Structures", image: "/images/cps-project-13.webp", description: "Custom tents, marquees and fully enclosed PVC structures for events and business." },
+  { title: "Special Systems", image: "/images/cps-project-24.webp", description: "Gates, slatted fencing, truck tarps and bespoke steel solutions designed for your site." },
 ];
 
 const categories = ["All", "Carports", "Membrane Structures", "Blinds & Enclosures", "Pool Covers", "Chicken Houses", "Sheds", "Tents & Enclosed Structures", "Custom Fabrication"];
@@ -64,23 +63,34 @@ export default function SitePage() {
       ? media.projects
       : media.projects.filter((project) => project.category === category);
 
-  async function submitQuote(event: FormEvent<HTMLFormElement>) {
+  function submitQuote(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setFormStatus("loading");
     setFormError("");
     const form = event.currentTarget;
     const data = new FormData(form);
-    try {
-      const response = await fetch("/api/quote", { method: "POST", body: data });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "We could not submit your request.");
-      setFormStatus("success");
-      setSelectedService("");
-      form.reset();
-    } catch (error) {
-      setFormStatus("error");
-      setFormError(error instanceof Error ? error.message : "We could not submit your request.");
-    }
+    const name = String(data.get("name") || "").trim();
+    const phone = String(data.get("phone") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const service = String(data.get("service") || "").trim();
+    const location = String(data.get("location") || "").trim();
+    const description = String(data.get("description") || "").trim();
+    const message = [
+      "Hello Car Park Shading, I would like to request a quotation.",
+      "",
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Email: ${email}`,
+      `Service: ${service}`,
+      `Location: ${location}`,
+      "",
+      `Project description: ${description}`,
+    ].join("\n");
+
+    window.open(`https://wa.me/27721040249?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    setFormStatus("success");
+    setSelectedService("");
+    form.reset();
   }
 
   const reveal = reduceMotion ? {} : {
@@ -95,7 +105,7 @@ export default function SitePage() {
       <header className={`nav-shell ${navSolid ? "nav-solid" : ""}`}>
         <div className="nav-inner">
           <a href="#home" className="brand" aria-label="Car Park Shading home">
-            <Image src={media.logo} alt="Car Park Shading" width={54} height={54} />
+            <Image src={media.logo} alt="Car Park Shading" width={54} height={54} loading="eager" decoding="async" />
             <span>CAR PARK <b>SHADING</b></span>
           </a>
           <nav className="desktop-nav" aria-label="Primary navigation">
@@ -131,7 +141,7 @@ export default function SitePage() {
 
       <main>
         <section id="home" className="hero">
-          <Image src={media.hero} alt="Custom shade structure installation" fill loading="eager" fetchPriority="high" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="100vw" className="hero-image" />
+          <Image src={media.hero} alt="Custom shade structure installation" fill width={1312} height={784} loading="eager" fetchPriority="high" decoding="async" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="100vw" className="hero-image" />
           <div className="hero-overlay" />
           <div className="hero-content">
             <motion.p {...reveal} className="eyebrow light">Premium shade solutions | Pretoria, South Africa</motion.p>
@@ -164,7 +174,7 @@ export default function SitePage() {
           <div className="services-grid">
             {services.map((service, index) => (
               <motion.article key={service.title} {...reveal} className={`service-card ${index < 3 ? "service-featured" : ""}`}>
-                <Image src={service.image} alt={service.title} fill loading="lazy" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes={index < 3 ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 33vw"} />
+                <Image src={service.image} alt={`${service.title} service by Car Park Shading`} fill width={1600} height={1200} loading="lazy" decoding="async" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes={index < 3 ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 33vw"} />
                 <div className="service-shade" />
                 <div className="service-content">
                   <span>0{index + 1}</span>
@@ -182,7 +192,7 @@ export default function SitePage() {
 
         <section id="about" className="about-section">
           <motion.div {...reveal} className="about-image">
-            <Image src={media.about} alt="Completed Car Park Shading installation" fill loading="lazy" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="(max-width: 900px) 100vw, 50vw" />
+            <Image src={media.about} alt="Completed Car Park Shading membrane installation" fill width={1080} height={812} loading="lazy" decoding="async" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="(max-width: 900px) 100vw, 50vw" />
             <span>Manufactured &amp; installed<br />with precision</span>
           </motion.div>
           <motion.div {...reveal} className="about-content">
@@ -221,7 +231,7 @@ export default function SitePage() {
                   onClick={() => setLightbox(originalIndex)}
                   aria-label={`View ${project.title}`}
                 >
-                  <Image src={project.src} alt={project.title} fill loading="lazy" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+                  <Image src={project.src} alt={`Completed ${project.category} project: ${project.title}`} fill width={1600} height={1200} loading="lazy" decoding="async" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" />
                   <span><small>{project.category}</small><strong>{project.title}</strong><i><ArrowRight size={16} /></i></span>
                 </motion.button>
               );
@@ -233,7 +243,7 @@ export default function SitePage() {
           <div className="lightbox" role="dialog" aria-modal="true" aria-label="Project photograph" onClick={() => setLightbox(null)}>
             <button type="button" onClick={() => setLightbox(null)} aria-label="Close project photograph"><X /></button>
             <div onClick={(event) => event.stopPropagation()}>
-              <Image src={media.projects[lightbox].src} alt={media.projects[lightbox].title} fill loading="lazy" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="90vw" />
+              <Image src={media.projects[lightbox].src} alt={`Large view of ${media.projects[lightbox].title}`} fill width={1600} height={1200} loading="lazy" decoding="async" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="90vw" />
               <span>{media.projects[lightbox].category} — {media.projects[lightbox].title}</span>
             </div>
           </div>
@@ -247,7 +257,7 @@ export default function SitePage() {
           <div className="video-grid">
             {media.videos.map((video, index) => (
               <motion.button key={video.src} {...reveal} type="button" className="video-card" onClick={() => setVideoOpen(index)}>
-                <Image src={video.poster} alt={`Project video ${index + 1} preview`} fill loading="lazy" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+                <Image src={video.poster} alt={`Preview of Car Park Shading project video ${index + 1}`} fill width={1280} height={720} loading="lazy" decoding="async" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
                 <span><i><Play fill="currentColor" size={18} /></i><small>Project video {index + 1}</small></span>
               </motion.button>
             ))}
@@ -281,7 +291,7 @@ export default function SitePage() {
         </section>
 
         <section className="cta-section">
-          <Image src={media.cta} alt="Premium outdoor shade enclosure" fill loading="lazy" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="100vw" />
+          <Image src={media.cta} alt="Premium outdoor shade enclosure by Car Park Shading" fill width={540} height={405} loading="lazy" decoding="async" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="100vw" />
           <div />
           <motion.div {...reveal}>
             <p className="eyebrow light">Start your project</p>
@@ -304,7 +314,7 @@ export default function SitePage() {
           </motion.div>
           <motion.div {...reveal} className="form-wrap">
             {formStatus === "success" ? (
-              <div className="form-success" role="status"><Check /><h3>Request received.</h3><p>Thank you. Your project details have been submitted.</p><button type="button" onClick={() => setFormStatus("idle")}>Send another request</button></div>
+              <div className="form-success" role="status"><Check /><h3>WhatsApp opened.</h3><p>Send the prepared message in WhatsApp to complete your quote request.</p><button type="button" onClick={() => setFormStatus("idle")}>Send another request</button></div>
             ) : (
               <form onSubmit={submitQuote}>
                 <div className="field-grid">
@@ -315,7 +325,6 @@ export default function SitePage() {
                 </div>
                 <label><span>Project location *</span><input name="location" required minLength={2} maxLength={150} placeholder="Town or province" /></label>
                 <label><span>Project description *</span><textarea name="description" required minLength={10} maxLength={3000} rows={5} placeholder="Tell us about the size, space and intended use..." /></label>
-                <label className="file-field"><Upload size={18} /><span>Optional project image (max 5 MB)</span><input name="image" type="file" accept="image/jpeg,image/png,image/webp" /></label>
                 {formStatus === "error" && <p className="form-error" role="alert">{formError}</p>}
                 <button className="submit-button" type="submit" disabled={formStatus === "loading"}>{formStatus === "loading" ? "Submitting..." : "Submit quote request"}<ArrowRight size={17} /></button>
               </form>
@@ -326,7 +335,7 @@ export default function SitePage() {
 
       <footer>
         <div className="footer-main">
-          <div className="footer-brand"><Image src={media.logo} alt="Car Park Shading" width={78} height={78} /><p>Premium, custom-manufactured shade and shelter solutions across South Africa.</p></div>
+          <div className="footer-brand"><Image src={media.logo} alt="Car Park Shading" width={78} height={78} loading="lazy" decoding="async" /><p>Premium, custom-manufactured shade and shelter solutions across South Africa.</p></div>
           <div><h3>Navigation</h3><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About Us</a><a href="#projects">Our Projects</a><a href="#contact">Contact</a></div>
           <div><h3>Services</h3>{services.map((service) => <a href="#services" key={service.title}>{service.title}</a>)}</div>
           <div><h3>Contact</h3><a href="tel:+27721040249">072 104 0249</a><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a><p>Mabopane / Rosslyn<br />Pretoria, South Africa</p></div>
