@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { FormEvent, useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   Building2,
@@ -37,7 +36,6 @@ const services = [
 const categories = ["All", "Carports", "Membrane Structures", "Blinds & Enclosures", "Pool Covers", "Chicken Houses", "Sheds", "Tents & Enclosed Structures", "Custom Fabrication"];
 
 export default function SitePage() {
-  const reduceMotion = useReducedMotion();
   const [navSolid, setNavSolid] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [category, setCategory] = useState("All");
@@ -93,13 +91,6 @@ export default function SitePage() {
     form.reset();
   }
 
-  const reveal = reduceMotion ? {} : {
-    initial: { opacity: 0, y: 28 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.18 },
-    transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] as const },
-  };
-
   return (
     <>
       <header className={`nav-shell ${navSolid ? "nav-solid" : ""}`}>
@@ -141,19 +132,19 @@ export default function SitePage() {
 
       <main>
         <section id="home" className="hero">
-          <Image src={media.hero} alt="Custom shade structure installation" fill width={1312} height={784} loading="eager" fetchPriority="high" decoding="async" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="100vw" className="hero-image" />
+          <Image src={media.hero} alt="Custom shade structure installation" fill width={1312} height={784} priority={true} loading="eager" fetchPriority="high" decoding="async" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="100vw" className="hero-image" />
           <div className="hero-overlay" />
           <div className="hero-content">
-            <motion.p {...reveal} className="eyebrow light">Premium shade solutions | Pretoria, South Africa</motion.p>
-            <motion.h1 {...reveal}>Engineered Shade.<br /><em>Designed to Last.</em></motion.h1>
-            <motion.p {...reveal} className="hero-copy">
+            <p className="eyebrow light css-reveal">Premium shade solutions | Pretoria, South Africa</p>
+            <h1 className="css-reveal">Engineered Shade.<br /><em>Designed to Last.</em></h1>
+            <p className="hero-copy css-reveal">
               Premium carports, architectural shade structures and custom outdoor solutions. Designed, manufactured and installed with precision across South Africa.
-            </motion.p>
-            <motion.div {...reveal} className="hero-actions">
+            </p>
+            <div className="hero-actions css-reveal">
               <a className="button button-gold" href="#services">Explore our solutions <ArrowRight size={17} /></a>
               <a className="button button-outline" href="#contact">Request a free quote</a>
-            </motion.div>
-            <motion.div {...reveal} className="location"><MapPin size={15} /> Based in Pretoria. Installing nationwide.</motion.div>
+            </div>
+            <div className="location css-reveal"><MapPin size={15} /> Based in Pretoria. Installing nationwide.</div>
           </div>
           <a href="#services" className="scroll-indicator" aria-label="Scroll to services"><span>Explore</span><i /></a>
         </section>
@@ -166,14 +157,14 @@ export default function SitePage() {
         </section>
 
         <section id="services" className="section services-section">
-          <motion.div {...reveal} className="section-heading">
+          <div className="section-heading css-reveal">
             <p className="eyebrow">What we do</p>
             <h2>Complete Shade Solutions.<br /><em>Built Around Your Needs.</em></h2>
             <p>From residential carports to large commercial shade structures, we design and manufacture solutions tailored to your space.</p>
-          </motion.div>
+          </div>
           <div className="services-grid">
             {services.map((service, index) => (
-              <motion.article key={service.title} {...reveal} className={`service-card ${index < 3 ? "service-featured" : ""}`}>
+              <article key={service.title} className={`service-card css-reveal ${index < 3 ? "service-featured" : ""}`}>
                 <Image src={service.image} alt={`${service.title} service by Car Park Shading`} fill width={1600} height={1200} loading="lazy" decoding="async" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes={index < 3 ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 33vw"} />
                 <div className="service-shade" />
                 <div className="service-content">
@@ -185,17 +176,17 @@ export default function SitePage() {
                     <a href={`https://wa.me/27721040249?text=${encodeURIComponent(`Hello Car Park Shading, I would like a quotation for ${service.title}.`)}`} target="_blank" rel="noopener noreferrer" aria-label={`Request a quote for ${service.title}`}><Phone size={15} /></a>
                   </div>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         </section>
 
         <section id="about" className="about-section">
-          <motion.div {...reveal} className="about-image">
+          <div className="about-image css-reveal">
             <Image src={media.about} alt="Completed Car Park Shading membrane installation" fill width={1080} height={812} loading="lazy" decoding="async" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="(max-width: 900px) 100vw, 50vw" />
             <span>Manufactured &amp; installed<br />with precision</span>
-          </motion.div>
-          <motion.div {...reveal} className="about-content">
+          </div>
+          <div className="about-content css-reveal">
             <p className="eyebrow">About Car Park Shading</p>
             <h2>Craftsmanship That Creates <em>Lasting Protection.</em></h2>
             <p className="about-lead">Car Park Shading is a Pretoria-based manufacturer and installer of premium outdoor shade and shelter solutions.</p>
@@ -206,26 +197,25 @@ export default function SitePage() {
               <div><b>03</b><span><strong>Nationwide installation</strong><small>Based in Mabopane / Rosslyn, Pretoria.</small></span></div>
             </div>
             <a className="text-link" href="#projects">Discover our work <ArrowRight size={16} /></a>
-          </motion.div>
+          </div>
         </section>
 
         <section id="projects" className="section projects-section">
-          <motion.div {...reveal} className="section-heading row-heading">
+          <div className="section-heading row-heading css-reveal">
             <div><p className="eyebrow">Our work</p><h2>Built in the Field.<br /><em>Proven by Our Projects.</em></h2></div>
             <p>Photographs of completed CPS installations, organized by service so you can explore the work most relevant to your project.</p>
-          </motion.div>
+          </div>
           <div className="filters" role="group" aria-label="Filter projects">
             {categories.map((item) => (
               <button type="button" className={category === item ? "active" : ""} onClick={() => setCategory(item)} key={item}>{item}</button>
             ))}
           </div>
-          <motion.div layout className="project-grid">
+          <div className="project-grid">
             {filteredProjects.map((project) => {
               const originalIndex = media.projects.findIndex((item) => item.src === project.src);
               return (
-                <motion.button
+                <button
                   key={project.src}
-                  layout
                   type="button"
                   className={`project-item ${project.aspect}`}
                   onClick={() => setLightbox(originalIndex)}
@@ -233,10 +223,10 @@ export default function SitePage() {
                 >
                   <Image src={project.src} alt={`Completed ${project.category} project: ${project.title}`} fill width={1600} height={1200} loading="lazy" decoding="async" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" />
                   <span><small>{project.category}</small><strong>{project.title}</strong><i><ArrowRight size={16} /></i></span>
-                </motion.button>
+                </button>
               );
             })}
-          </motion.div>
+          </div>
         </section>
 
         {lightbox !== null && (
@@ -250,16 +240,16 @@ export default function SitePage() {
         )}
 
         <section className="video-section">
-          <motion.div {...reveal} className="video-heading">
+          <div className="video-heading css-reveal">
             <p className="eyebrow light">CPS in action</p>
             <h2>See the Difference<br /><em>in Every Detail.</em></h2>
-          </motion.div>
+          </div>
           <div className="video-grid">
             {media.videos.map((video, index) => (
-              <motion.button key={video.src} {...reveal} type="button" className="video-card" onClick={() => setVideoOpen(index)}>
+              <button key={video.src} type="button" className="video-card css-reveal" onClick={() => setVideoOpen(index)}>
                 <Image src={video.poster} alt={`Preview of Car Park Shading project video ${index + 1}`} fill width={1280} height={720} loading="lazy" decoding="async" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
                 <span><i><Play fill="currentColor" size={18} /></i><small>Project video {index + 1}</small></span>
-              </motion.button>
+              </button>
             ))}
           </div>
         </section>
@@ -276,33 +266,33 @@ export default function SitePage() {
         )}
 
         <section className="nationwide section">
-          <motion.div {...reveal} className="nationwide-copy">
+          <div className="nationwide-copy css-reveal">
             <p className="eyebrow">Nationwide service</p>
             <h2>Local Expertise.<br /><em>Nationwide Reach.</em></h2>
             <p>Based in Mabopane / Rosslyn, Pretoria, we provide custom shade and shelter installations across all nine provinces.</p>
             <a className="text-link" href="#contact">Plan your installation <ArrowRight size={16} /></a>
-          </motion.div>
-          <motion.div {...reveal} className="map-panel" aria-label="Service coverage across South Africa">
+          </div>
+          <div className="map-panel css-reveal" aria-label="Service coverage across South Africa">
             <div className="map-outline" aria-hidden="true" />
             <div className="province-grid">
               {["Gauteng", "Limpopo", "North West", "Mpumalanga", "Free State", "KwaZulu-Natal", "Northern Cape", "Eastern Cape", "Western Cape"].map((province) => <span key={province}>{province}</span>)}
             </div>
-          </motion.div>
+          </div>
         </section>
 
         <section className="cta-section">
           <Image src={media.cta} alt="Premium outdoor shade enclosure by Car Park Shading" fill width={540} height={405} loading="lazy" decoding="async" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="100vw" />
           <div />
-          <motion.div {...reveal}>
+          <div className="css-reveal">
             <p className="eyebrow light">Start your project</p>
             <h2>Your Space Deserves<br /><em>Better Protection.</em></h2>
             <p>Let&apos;s design a shade solution that works for your property, business or project.</p>
             <div><a className="button button-gold" href="#contact">Request a free quote</a><a className="button button-outline" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Chat with our team</a></div>
-          </motion.div>
+          </div>
         </section>
 
         <section id="contact" className="contact-section section">
-          <motion.div {...reveal} className="contact-copy">
+          <div className="contact-copy css-reveal">
             <p className="eyebrow">Get in touch</p>
             <h2>Let&apos;s Build Something<br /><em>That Lasts.</em></h2>
             <p>Tell us about your project. Our team will help you find the right solution and provide a tailored quotation.</p>
@@ -311,8 +301,8 @@ export default function SitePage() {
               <div><MapPin /><span><small>Location</small><strong>Mabopane / Rosslyn, Pretoria</strong></span></div>
               <div><Truck /><span><small>Service coverage</small><strong>Nationwide installation</strong></span></div>
             </div>
-          </motion.div>
-          <motion.div {...reveal} className="form-wrap">
+          </div>
+          <div className="form-wrap css-reveal">
             {formStatus === "success" ? (
               <div className="form-success" role="status"><Check /><h3>WhatsApp opened.</h3><p>Send the prepared message in WhatsApp to complete your quote request.</p><button type="button" onClick={() => setFormStatus("idle")}>Send another request</button></div>
             ) : (
@@ -329,7 +319,7 @@ export default function SitePage() {
                 <button className="submit-button" type="submit" disabled={formStatus === "loading"}>{formStatus === "loading" ? "Submitting..." : "Submit quote request"}<ArrowRight size={17} /></button>
               </form>
             )}
-          </motion.div>
+          </div>
         </section>
       </main>
 

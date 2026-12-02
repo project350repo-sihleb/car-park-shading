@@ -3,7 +3,9 @@
 :root { --charcoal:#171a1d; --ink:#101214; --warm:#f7f6f2; --gold:#c6a46a; --bronze:#92764c; --line:#deddd7; --muted:#686a68; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
-body { margin:0; background:var(--warm); color:var(--charcoal); font-family:Arial, Helvetica, sans-serif; overflow-x:hidden; }
+body { margin:0; background:var(--warm); color:var(--charcoal); font-family:var(--font-manrope), Arial, Helvetica, sans-serif; overflow-x:hidden; }
+.css-reveal { animation:cssReveal 700ms cubic-bezier(.22,1,.36,1) both; }
+@keyframes cssReveal { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
 a { color:inherit; text-decoration:none; }
 button, input, textarea, select { font:inherit; }
 .nav-shell { position:fixed; z-index:50; top:0; left:0; width:100%; height:88px; color:white; border-bottom:1px solid rgba(255,255,255,.16); transition:.35s ease; }

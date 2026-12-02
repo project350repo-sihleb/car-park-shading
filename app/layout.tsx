@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
+import { Manrope } from "next/font/google";
 import "./globals.css";
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-manrope",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://car-park-shading.frosty-night-a985.workers.dev"),
@@ -15,8 +22,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full scroll-smooth">
-      <body className="min-h-full">{children}</body>
+    <html lang="en" className={`h-full scroll-smooth ${manrope.variable}`}>
+      <body className="min-h-full font-sans">{children}</body>
     </html>
   );
 }
