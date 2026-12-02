@@ -5,6 +5,7 @@ import "./globals.css";
 const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
+  preload: true,
   variable: "--font-manrope",
 });
 

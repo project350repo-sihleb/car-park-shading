@@ -221,7 +221,7 @@ export default function SitePage() {
                   onClick={() => setLightbox(originalIndex)}
                   aria-label={`View ${project.title}`}
                 >
-                  <Image src={project.src} alt={`Completed ${project.category} project: ${project.title}`} fill width={1600} height={1200} loading="lazy" decoding="async" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+                  <Image src={project.src} alt={`Completed ${project.category} project: ${project.title}`} fill width={1600} height={1200} loading="lazy" decoding="async" placeholder="blur" blurDataURL={media.imagePlaceholder} sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" />
                   <span><small>{project.category}</small><strong>{project.title}</strong><i><ArrowRight size={16} /></i></span>
                 </button>
               );
